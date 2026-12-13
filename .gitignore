@@ -1,0 +1,19 @@
+
+# Maven generated files
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+backend/src/main/resources/application.properties

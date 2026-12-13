@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management System | UserFlow</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-users"></i>
+                <h2>UserFlow</h2>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="#" class="menu-item active" data-view="dashboard">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="menu-item" data-view="manage-users">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>Manage Users</span>
+                </a>
+
+                <a href="#" class="menu-item" data-view="add-user">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Add User</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <i class="fa-solid fa-heart"></i>
+                <p>Manage with simplicity</p>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="header">
+
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">
+                        Welcome! Manage your users in one place.
+                    </p>
+                </div>
+
+                <div class="profile">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <span>Admin</span>
+                </div>
+
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="page-view">
+
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+
+                    <div>
+                        <p class="welcome-label">USER MANAGEMENT SYSTEM</p>
+                        <h2>Manage your users effortlessly.</h2>
+                        <p>Keep all your user information organized and updated.</p>
+                    </div>
+
+                    <i class="fa-solid fa-seedling welcome-icon"></i>
+
+                </section>
+
+                <!-- Statistics -->
+                <section class="stats-container">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div>
+                            <p>Total Users</p>
+                            <h2 id="totalUsers">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+
+                        <div>
+                            <p>Registered Users</p>
+                            <h2 id="registeredUsers">0</h2>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Add User View -->
+            <div id="add-user-view" class="page-view" hidden>
+
+                <section class="form-section" id="add-user-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="formTitle">Add New User</h2>
+<p id="formSubtitle">Enter the details to register a new user.</p>
+                        </div>
+
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <form id="userForm">
+
+                        <input type="hidden" id="userId">
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name"
+                                placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email"
+                                placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber"
+                                placeholder="Enter 10-digit phone number"
+                                maxlength="10" required>
+                        </div>
+
+                        <div class="form-buttons">
+
+                            <button type="submit" id="submitBtn">
+                                <i class="fa-solid fa-plus"></i>
+                                Add User
+                            </button>
+
+                            <button type="reset" id="resetBtn">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <!-- Manage Users View -->
+            <div id="manage-users-view" class="page-view" hidden>
+
+                <section class="users-section" id="users-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>All Users</h2>
+                            <p>View and manage registered users.</p>
+                        </div>
+
+                        <i class="fa-solid fa-address-book"></i>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone Number</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="userTableBody">
+                                <!-- Users loaded using JavaScript -->
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>
+                    Made with <i class="fa-solid fa-heart"></i> | UserFlow
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
